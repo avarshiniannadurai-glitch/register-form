@@ -1,0 +1,241 @@
+:root {
+  font-family: Inter, "Segoe UI", Roboto, sans-serif;
+  color: #17233c;
+  background: #f3f6fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --navy: #17233c;
+  --muted: #64718a;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --line: #e2e8f2;
+  --surface: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0, #e6eaff 0, transparent 48%),
+    #f3f6fc;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+#root > div {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.navbar {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 clamp(20px, 7vw, 104px);
+  border-bottom: 1px solid rgb(226 232 242 / 80%);
+  background: rgb(255 255 255 / 88%);
+  backdrop-filter: blur(12px);
+}
+
+.navbar h2 {
+  margin: 0;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.navbar > div {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+}
+
+.navbar a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.navbar a:hover,
+.navbar a:focus-visible {
+  color: var(--primary);
+}
+
+.form-container {
+  width: min(100% - 32px, 540px);
+  margin: clamp(44px, 8vh, 80px) auto 64px;
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid rgb(226 232 242 / 85%);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 24px 70px rgb(34 48 89 / 10%);
+}
+
+.form-container > h2 {
+  margin: 0 0 30px;
+  color: var(--navy);
+  font-size: clamp(24px, 5vw, 30px);
+  font-weight: 750;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.form-container form {
+  display: grid;
+  gap: 10px;
+}
+
+.form-container label {
+  margin-top: 8px;
+  color: #34415a;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.form-container input,
+.form-container select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #d8dfeb;
+  border-radius: 10px;
+  outline: none;
+  background: #fbfcfe;
+  color: var(--navy);
+  font-size: 15px;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.form-container input::placeholder {
+  color: #9aa5b7;
+}
+
+.form-container input:focus,
+.form-container select:focus {
+  border-color: var(--primary);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(79 70 229 / 12%);
+}
+
+.form-container button {
+  min-height: 50px;
+  margin-top: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.form-container button:hover {
+  transform: translateY(-1px);
+  background: var(--primary-dark);
+  box-shadow: 0 8px 18px rgb(79 70 229 / 24%);
+}
+
+.form-container button:focus-visible {
+  outline: 3px solid rgb(79 70 229 / 35%);
+  outline-offset: 3px;
+}
+
+.success {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #b8ead3;
+  border-radius: 12px;
+  background: #effbf5;
+  color: #286044;
+}
+
+.success h3 {
+  margin: 0 0 12px;
+  color: #17613c;
+  font-size: 17px;
+}
+
+.success p {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.footer {
+  margin-top: auto;
+  padding: 22px 16px;
+  border-top: 1px solid var(--line);
+  background: rgb(255 255 255 / 72%);
+  color: var(--muted);
+  text-align: center;
+}
+
+.footer p {
+  font-size: 13px;
+}
+
+@media (max-width: 520px) {
+  .navbar {
+    min-height: 68px;
+    gap: 12px;
+    padding-inline: 16px;
+  }
+
+  .navbar h2 {
+    font-size: 17px;
+  }
+
+  .navbar > div {
+    gap: 14px;
+  }
+
+  .navbar a {
+    font-size: 13px;
+  }
+
+  .form-container {
+    margin-top: 32px;
+    margin-bottom: 40px;
+    border-radius: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
